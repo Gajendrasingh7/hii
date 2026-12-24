@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GS7 Physics — JEE Main &amp; Advanced Notes</title>
+  <meta name="description" content="GS7 Physics: concise, high-yield JEE Main and Advanced Physics notes, formula sheets, vector diagrams, worked examples, and interactive practice quizzes for Class 11 &amp; 12." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e3a8a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2393c5fd' stroke-width='2' stroke-dasharray='4 4' opacity='0.6'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%23ffffff'%3EGS7%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gs7_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menuToggle" aria-label="Toggle chapters menu" title="Chapters menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="#/gs7" class="brand" id="brandLink" aria-label="GS7 Physics Home">
+          <span class="brand-badge">GS7</span>
+          <span class="brand-text">
+            <strong>Physics Notes</strong>
+            <small>JEE Main &amp; Adv</small>
+          </span>
+        </a>
+      </div>
+
+      <button class="search-trigger" id="searchTrigger" aria-label="Search notes and formulas">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="search-placeholder">Search formulas, chapters, traps…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <div class="topbar-right">
+        <button class="ghost-btn hide-sm" id="copyLinkBtn" title="Copy shareable link with gs7">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Share</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Backdrop for mobile drawer -->
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar" aria-label="Study navigation">
+        <div class="sidebar-scroll" id="sidebarContent">
+          <!-- Populated by app.js -->
+        </div>
+        <div class="sidebar-footer">
+          <div class="progress-summary" id="sidebarProgress">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="route-pill" title="Current GS7 route">
+            <span class="dot"></span>
+            <code id="routeDisplay">#/gs7</code>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <!-- Populated by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="searchModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Search GS7 Physics">
+      <div class="modal-search-bar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="searchInput" placeholder="Search kinematics, Gauss law, v = u + at, Carnot…" autocomplete="off" />
+        <button class="icon-btn" id="closeSearchBtn" aria-label="Close search">
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+      <div class="modal-results" id="searchResults">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (deferred, order preserved) -->
+  <script src="./data/extras.js" defer></script>
+  <script src="./data/chapters-11.js" defer></script>
+  <script src="./data/chapters-12.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
